@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CraveKart - Food Ordering</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    if (localStorage.getItem("cravekartLoggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
+</head>
+<body>
+
+  <header>
+    <h2>🍔 CraveKart</h2>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <button onclick="showCart()">🛒 Cart (<span id="count">0</span>)</button>
+      <button id="logoutButton" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div>
+      <p class="tag">FRESH • FAST • DELICIOUS</p>
+      <h1>Your Cravings,<br><span>Delivered.</span></h1>
+      <p>Delicious food is just one click away!</p>
+      <a class="main-btn" href="#menu">Explore Menu →</a>
+    </div>
+    <div class="hero-image">🍔</div>
+  </section>
+
+  <section class="menu" id="menu">
+    <h2>Explore Our Menu</h2>
+    <input id="search" type="text" placeholder="Search food...">
+
+    <div class="filters">
+      <button onclick="filterFood('All')">All</button>
+      <button onclick="filterFood('Burger')">Burgers</button>
+      <button onclick="filterFood('Pizza')">Pizza</button>
+      <button onclick="filterFood('Indian')">Indian</button>
+      <button onclick="filterFood('Dessert')">Desserts</button>
+    </div>
+
+    <div class="food-grid" id="foodList"></div>
+  </section>
+
+  <section class="cart-section" id="cart">
+    <h2>🛒 Your Cart</h2>
+    <div id="cartItems">Your cart is empty.</div>
+    <h3 id="total">Total: ₹0</h3>
+    <button class="main-btn" onclick="checkout()">Checkout</button>
+  </section>
+
+  <footer>
+    <h2>🍔 CraveKart</h2>
+    <p>Made with ❤️ for food lovers</p>
+    <p>© 2026 CraveKart</p>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

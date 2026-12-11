@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CraveKart Admin Panel</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <header class="admin-header">
+    <h1>🍔 CraveKart Admin</h1>
+    <a href="index.html">View Website</a>
+  </header>
+
+  <main class="container">
+    <h2>Dashboard</h2>
+
+    <div class="stats">
+      <div class="stat-card">
+        <h3>Total Food Items</h3>
+        <p id="totalItems">0</p>
+      </div>
+      <div class="stat-card">
+        <h3>Admin Panel</h3>
+        <p>Active</p>
+      </div>
+    </div>
+
+    <section class="form-section">
+      <h2>Add New Food</h2>
+
+      <form id="foodForm">
+        <input type="text" id="foodName" placeholder="Food Name" required>
+        <input type="number" id="foodPrice" placeholder="Price (₹)" min="1" required>
+        <input type="text" id="foodCategory" placeholder="Category (Pizza, Burger...)" required>
+        <input type="text" id="foodImage" placeholder="Image URL (optional)">
+
+        <button type="submit">Add Food Item</button>
+      </form>
+    </section>
+
+    <section class="food-section">
+      <h2>Manage Food Items</h2>
+      <div id="foodList" class="food-list"></div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
